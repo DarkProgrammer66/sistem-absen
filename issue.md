@@ -64,6 +64,13 @@ Buat minimal 3 model/tabel:
 - `PUT /absensi/:id` — Update status absensi
 - `DELETE /absensi/:id` — Hapus data absensi
 
+### Kelas
+- `POST /kelas` — Tambah kelas (admin / guru)
+- `GET /kelas` — Daftar semua kelas (autentikasi diperlukan)
+- `GET /kelas/:id` — Detail kelas
+- `PUT /kelas/:id` — Update kelas (admin / guru)
+- `DELETE /kelas/:id` — Hapus kelas (admin)
+
 ### User (Admin only)
 - `GET /users` — Daftar semua user
 - `GET /users/:id` — Detail user
@@ -101,14 +108,30 @@ Semua response menggunakan format JSON standar:
 
 ---
 
-## Checklist Implementasi
+## Checklist Implementasi Backend
 
-- [ ] Setup project & install dependency
-- [ ] Koneksi database & auto-migrate
-- [ ] Model User, Kelas, Absensi
-- [ ] Endpoint Auth (register & login)
-- [ ] Endpoint Absensi (CRUD)
-- [ ] Endpoint User (admin)
-- [ ] JWT Middleware
-- [ ] Role-based access control
-- [ ] Testing manual dengan Postman / curl
+- [x] Setup project & install dependency
+- [x] Koneksi database & auto-migrate (`sistem_absensi` di MySQL)
+- [x] Model User, Kelas, Absensi
+- [x] Endpoint Auth (register & login)
+- [x] Endpoint Absensi (CRUD)
+- [x] Endpoint Kelas (CRUD)
+- [x] Endpoint User (admin)
+- [x] JWT Middleware & CORS Middleware
+- [x] Role-based access control
+- [x] Verifikasi build (`go vet`, `go build`) & health check (`GET /`)
+
+---
+
+## Progress Integrasi Frontend (Flutter)
+
+Repo Flutter lokal: `D:\flutter\attendance\junggle` (`DarkProgrammer66/absensi`)
+
+- [x] Tambah dependency `http` dan `shared_preferences`
+- [x] Buat `lib/config/api_config.dart` (`10.0.2.2:3000` untuk Android Emulator, `localhost:3000` untuk Web/Desktop)
+- [x] Buat model `UserModel`, `KelasModel`, `AbsensiModel`
+- [x] Buat `ApiClient`, `AuthService`, `KelasService`, `AbsensiService`
+- [x] Sambungkan `SignUpScreen` ke `AuthService.register()` & `login()`
+- [x] Sambungkan `SignInScreen` ke `AuthService.login()`
+- [ ] Test end-to-end Sign Up & Sign In dengan backend aktif (`go run main.go`)
+- [ ] Sambungkan `DashboardScreen`, `TeacherDashboardScreen`, `ManageAttendanceScreen`, dan `ProfileScreen` ke API

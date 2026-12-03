@@ -28,6 +28,14 @@ func SetupRoutes(app *fiber.App) {
 	absensi.Put("/:id", middleware.RequireRole(models.RoleAdmin, models.RoleGuru), handlers.UpdateAbsensi)
 	absensi.Delete("/:id", middleware.RequireRole(models.RoleAdmin), handlers.DeleteAbsensi)
 
+	// Kelas routes (authenticated)
+	kelas := app.Group("/kelas", middleware.JWTProtected())
+	kelas.Post("/", middleware.RequireRole(models.RoleAdmin, models.RoleGuru), handlers.CreateKelas)
+	kelas.Get("/", handlers.GetAllKelas)
+	kelas.Get("/:id", handlers.GetKelasByID)
+	kelas.Put("/:id", middleware.RequireRole(models.RoleAdmin, models.RoleGuru), handlers.UpdateKelas)
+	kelas.Delete("/:id", middleware.RequireRole(models.RoleAdmin), handlers.DeleteKelas)
+
 	// User routes (admin only)
 	users := app.Group("/users", middleware.JWTProtected(), middleware.RequireRole(models.RoleAdmin))
 	users.Get("/", handlers.GetAllUsers)
